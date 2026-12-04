@@ -88,7 +88,10 @@ class YtDlpCommandBuilder {
       cmd.addAll(['--ffmpeg-location', config.ffmpegPath]);
     }
 
-    if (config.mode == DownloadMode.audio) {
+    if (config.customFormatId.isNotEmpty) {
+      // Explicit format chosen from the "Available formats" dialog.
+      cmd.addAll(['-f', config.customFormatId]);
+    } else if (config.mode == DownloadMode.audio) {
       cmd.addAll([
         '-x',
         '--audio-format',
@@ -149,6 +152,41 @@ class YtDlpCommandBuilder {
     } else if (cookieBrowser != null && cookieBrowser.isNotEmpty) {
       cmd.addAll(['--cookies-from-browser', cookieBrowser]);
     }
+    cmd.add(url);
+    return cmd;
+  }
+
+  /// Builds `yt-dlp --list-formats` for the format inspector.
+  /// Uses the same cookies, player client and JS runtime as a real download so
+  /// the listed formats match what TubeRip can actually fetch.
+  List<String> buildListFormatsCommand({
+    required String url,
+    required DownloadConfig config,
+    required String ytDlpExecutable,
+    String? nodePath,
+    String? denoPath,
+  }) {
+    final cmd = <String>[
+      ytDlpExecutable,
+      '--remote-components',
+      AppConstants.remoteComponents,
+      ...jsRuntimeArgs(nodePath: nodePath, denoPath: denoPath),
+      '--list-formats',
+      '--no-playlist',
+    ];
+
+    if (config.playerClient.isNotEmpty) {
+      cmd.addAll([
+        '--extractor-args',
+        'youtube:player_client=${config.playerClient}',
+      ]);
+    }
+    if (config.cookiesFile.isNotEmpty) {
+      cmd.addAll(['--cookies', config.cookiesFile]);
+    } else if (config.cookieBrowser.isNotEmpty) {
+      cmd.addAll(['--cookies-from-browser', config.cookieBrowser]);
+    }
+
     cmd.add(url);
     return cmd;
   }

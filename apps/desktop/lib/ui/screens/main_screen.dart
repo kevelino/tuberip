@@ -10,6 +10,7 @@ import '../../services/binary_manager.dart';
 import '../../services/download_manager.dart';
 import '../../services/settings_service.dart';
 import '../../services/yt_dlp_updater.dart';
+import '../dialogs/formats_dialog.dart';
 import '../dialogs/help_dialog.dart';
 import '../dialogs/settings_dialog.dart';
 import '../widgets/download_queue_item.dart';
@@ -142,6 +143,25 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 
+  Future<void> _openFormats() async {
+    await showDialog<void>(
+      context: context,
+      builder: (_) => FormatsDialog(
+        downloadManager: dm,
+        settings: widget.settings,
+        initialUrl: _urlController.text,
+        onFormatSelected: () => setState(() {}),
+      ),
+    );
+  }
+
+  Future<void> _clearCustomFormat() async {
+    final updated = dm.config.copyWith(customFormatId: '');
+    await widget.settings.saveConfig(updated);
+    if (!mounted) return;
+    setState(() => dm.config = updated);
+  }
+
   Future<void> _openFolder(String path) async {
     final uri = Uri.directory(path);
     if (await canLaunchUrl(uri)) {
@@ -245,6 +265,12 @@ class _MainScreenState extends State<MainScreen> {
                               },
                             ),
                           ),
+                          const SizedBox(width: 12),
+                          IconButton(
+                            tooltip: 'Available formats',
+                            onPressed: _openFormats,
+                            icon: const Icon(Icons.format_list_bulleted),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 16),
@@ -267,6 +293,16 @@ class _MainScreenState extends State<MainScreen> {
                           setState(() {});
                         },
                       ),
+                      if (config.customFormatId.isNotEmpty) ...[
+                        const SizedBox(height: 8),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Chip(
+                            label: Text('Format: ${config.customFormatId}'),
+                            onDeleted: _clearCustomFormat,
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: 20),
                       Row(
                         children: [

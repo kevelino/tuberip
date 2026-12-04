@@ -5,6 +5,12 @@ All notable changes to TubeRip will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-04
+
+### Added
+- Format inspector: list available formats for a URL (`yt-dlp --list-formats`) and select a specific format ID to download
+- Optional custom format override, persisted in settings and shown as a chip in the main screen
+
 ## [1.0.4] - 2026-12-04
 
 ### Fixed

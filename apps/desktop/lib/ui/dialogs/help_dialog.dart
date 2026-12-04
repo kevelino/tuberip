@@ -27,7 +27,9 @@ class HelpDialog extends StatelessWidget {
               Text('1. Paste a YouTube URL or video ID\n'
                   '2. Choose Video or Audio and quality\n'
                   '3. Click Download\n'
-                  '4. Files go to ~/Downloads/YouTube by default'),
+                  '4. Files go to ~/Downloads/YouTube by default\n'
+                  '5. Use the list icon next to Quality to inspect and '
+                  'select a specific format'),
               SizedBox(height: 12),
               Text('Cookies', style: TextStyle(fontWeight: FontWeight.bold)),
               SizedBox(height: 4),
