@@ -136,6 +136,56 @@ void main() {
       expect(cmd, contains('/tmp/cookies.txt'));
       expect(cmd, isNot(contains('--cookies-from-browser')));
     });
+
+    test('buildListFormatsCommand includes cookies and player client', () {
+      final cmd = builder.buildListFormatsCommand(
+        url: 'https://www.youtube.com/watch?v=abc',
+        config: DownloadConfig(
+          playerClient: 'android',
+          cookiesFile: '/tmp/cookies.txt',
+        ),
+        ytDlpExecutable: 'yt-dlp',
+        nodePath: '/usr/bin/node',
+      );
+      expect(cmd, contains('--list-formats'));
+      expect(cmd, contains('--no-playlist'));
+      expect(cmd, contains('--cookies'));
+      expect(cmd, contains('/tmp/cookies.txt'));
+      expect(cmd, contains('youtube:player_client=android'));
+      expect(cmd, contains('node:/usr/bin/node'));
+      expect(cmd.last, 'https://www.youtube.com/watch?v=abc');
+    });
+
+    test('custom format overrides automatic selection', () {
+      final cmd = builder.buildCommand(
+        url: 'https://www.youtube.com/watch?v=abc',
+        config: DownloadConfig(
+          mode: DownloadMode.video,
+          customFormatId: '94-1',
+          outputDir: '/tmp/out',
+        ),
+        ytDlpExecutable: 'yt-dlp',
+      );
+      expect(cmd, contains('-f'));
+      expect(cmd, contains('94-1'));
+      expect(cmd, isNot(contains('bestvideo')));
+    });
+
+    test('custom format in audio mode skips extraction flags', () {
+      final cmd = builder.buildCommand(
+        url: 'https://www.youtube.com/watch?v=abc',
+        config: DownloadConfig(
+          mode: DownloadMode.audio,
+          customFormatId: '140',
+          outputDir: '/tmp/out',
+        ),
+        ytDlpExecutable: 'yt-dlp',
+      );
+      expect(cmd, contains('-f'));
+      expect(cmd, contains('140'));
+      expect(cmd, isNot(contains('-x')));
+      expect(cmd, isNot(contains('--audio-format')));
+    });
   });
 
   group('ProgressParser', () {

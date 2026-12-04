@@ -21,6 +21,7 @@ class DownloadConfig {
     this.ytDlpPath = '',
     this.ffmpegPath = '',
     this.playerClient = 'web_embedded',
+    this.customFormatId = '',
     String? outputDir,
   }) : outputDir = outputDir ??
             p.join(
@@ -46,6 +47,9 @@ class DownloadConfig {
   String outputDir;
   String playerClient = 'web_embedded';
 
+  /// When set, overrides automatic format selection with `-f <customFormatId>`.
+  String customFormatId;
+
   DownloadConfig copyWith({
     DownloadMode? mode,
     String? quality,
@@ -60,6 +64,7 @@ class DownloadConfig {
     String? ytDlpPath,
     String? ffmpegPath,
     String? playerClient,
+    String? customFormatId,
     String? outputDir,
   }) {
     return DownloadConfig(
@@ -76,6 +81,7 @@ class DownloadConfig {
       ytDlpPath: ytDlpPath ?? this.ytDlpPath,
       ffmpegPath: ffmpegPath ?? this.ffmpegPath,
       playerClient: playerClient ?? this.playerClient,
+      customFormatId: customFormatId ?? this.customFormatId,
       outputDir: outputDir ?? this.outputDir,
     );
   }
