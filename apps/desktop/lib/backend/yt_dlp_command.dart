@@ -15,6 +15,21 @@ class YtDlpCommandBuilder {
     return 'https://www.youtube.com/watch?v=$trimmed';
   }
 
+  /// Whether the URL targets YouTube. Other sites are handled by yt-dlp
+  /// extractors, which must not receive YouTube-specific extractor args.
+  static bool isYouTubeUrl(String url) {
+    final trimmed = url.trim().toLowerCase();
+    if (trimmed.isEmpty) return false;
+    final uri = Uri.tryParse(
+      trimmed.contains('://') ? trimmed : 'https://$trimmed',
+    );
+    final host = uri?.host ?? '';
+    return host == 'youtu.be' ||
+        host.endsWith('.youtu.be') ||
+        host == 'youtube.com' ||
+        host.endsWith('.youtube.com');
+  }
+
   String buildFormat(DownloadConfig config) {
     if (config.mode == DownloadMode.audio) {
       return 'bestaudio/best';
@@ -74,7 +89,7 @@ class YtDlpCommandBuilder {
       '--newline',
     ];
 
-    if (config.playerClient.isNotEmpty) {
+    if (config.playerClient.isNotEmpty && isYouTubeUrl(url)) {
       cmd.addAll(['--extractor-args', 'youtube:player_client=${config.playerClient}']);
     }
 

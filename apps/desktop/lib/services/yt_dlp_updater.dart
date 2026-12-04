@@ -2,14 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer' as developer;
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 
-import '../core/constants.dart';
 import 'binary_manager.dart';
 import 'download_manager.dart';
 import 'settings_service.dart';
+import 'yt_dlp_http_client.dart';
 import 'yt_dlp_paths.dart';
 
 enum YtDlpUpdateKind { skipped, upToDate, updated, failed }
@@ -118,6 +117,9 @@ class YtDlpUpdater {
 
   bool _autoCheckedThisSession = false;
   bool _swapInFlight = false;
+  late final _http = YtDlpHttpClient(
+    onRetry: (message, error) => _log(message, error),
+  );
 
   Future<String?> readLocalVersion() async {
     final path = binaryManager.ytDlpPath;
@@ -253,7 +255,7 @@ class YtDlpUpdater {
         );
       }
 
-      final bytes = await _httpGetBytes(
+      final bytes = await _http.getBytes(
         Uri.parse(asset.browserDownloadUrl),
         expectedLength: asset.size,
       );
@@ -272,8 +274,8 @@ class YtDlpUpdater {
               );
             }
           }
-        } catch (e) {
-          _log('checksum fetch failed, using size check only: $e');
+        } catch (_) {
+          _log('checksum fetch failed, using size check only');
         }
       }
 
@@ -289,50 +291,7 @@ class YtDlpUpdater {
     }
   }
 
-  Future<String> _httpGetString(Uri uri) async {
-    final bytes = await _httpGetBytes(uri);
-    return utf8.decode(bytes);
-  }
-
-  Future<Uint8List> _httpGetBytes(Uri uri, {int? expectedLength}) async {
-    final client = HttpClient();
-    try {
-      client.userAgent = 'TubeRip/${AppConstants.appVersion}';
-      client.connectionTimeout = const Duration(seconds: 20);
-      final request = await client.getUrl(uri);
-      request.headers.set(
-        HttpHeaders.userAgentHeader,
-        'TubeRip/${AppConstants.appVersion}',
-      );
-      request.headers.set(
-        HttpHeaders.acceptHeader,
-        'application/vnd.github+json',
-      );
-      final response = await request.close().timeout(const Duration(seconds: 90));
-      if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw HttpException('HTTP ${response.statusCode}', uri: uri);
-      }
-      final builder = BytesBuilder(copy: false);
-      await for (final chunk in response) {
-        builder.add(chunk);
-      }
-      final bytes = Uint8List.fromList(builder.takeBytes());
-      if (bytes.isEmpty) {
-        throw StateError('Empty download from $uri');
-      }
-      if (response.contentLength > 0 && bytes.length != response.contentLength) {
-        throw StateError('Incomplete download from $uri');
-      }
-      if (expectedLength != null &&
-          expectedLength > 0 &&
-          bytes.length != expectedLength) {
-        throw StateError('Size mismatch downloading $uri');
-      }
-      return bytes;
-    } finally {
-      client.close(force: true);
-    }
-  }
+  Future<String> _httpGetString(Uri uri) async => _http.getString(uri);
 
   void _log(String message, [Object? error, StackTrace? stackTrace]) {
     developer.log(
