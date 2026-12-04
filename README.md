@@ -1,7 +1,9 @@
 # TubeRip
 
-Linux-first desktop app for downloading YouTube videos or extracting audio.
+Desktop app for downloading video and audio from many supported websites on Linux and Windows.
 Built with **Flutter**, **yt-dlp**, and **ffmpeg**.
+
+TubeRip uses yt-dlp's site extractors, so it can work with YouTube, X, Facebook, and many other services. Availability depends on the site, link, and access requirements; website changes can affect support. See yt-dlp's [current supported sites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) and try the URL in TubeRip.
 
 ## Download
 

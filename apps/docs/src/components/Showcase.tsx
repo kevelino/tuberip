@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
 export function Showcase() {
   return (
@@ -9,10 +9,11 @@ export function Showcase() {
       <div className="max-w-5xl mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold font-mono tracking-tight text-white mb-4">
-            APPLICATION <span className="text-primary-400">GUI</span>
+            A CLEANER WAY TO <span className="text-primary-400">DOWNLOAD</span>
           </h2>
           <p className="text-zinc-400 max-w-xl mx-auto font-sans">
-            A beautiful, clean desktop interface. Lightweight, fast, and simple.
+            Paste a link, choose a format, and follow every download in one
+            place.
           </p>
         </div>
 
@@ -20,9 +21,9 @@ export function Showcase() {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="relative bg-zinc-900 rounded-xl border border-zinc-800 shadow-2xl overflow-hidden group"
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="group relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 shadow-[0_32px_100px_rgba(0,0,0,0.5)]"
         >
           {/* Header Bar */}
           <div className="bg-zinc-950 px-4 py-3 border-b border-zinc-800 flex justify-between items-center select-none">

@@ -14,7 +14,7 @@ class HelpDialog extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'TubeRip downloads YouTube videos and audio via yt-dlp.',
+                'TubeRip downloads video and audio from many websites using yt-dlp. Site support can change, and some links may require browser cookies.',
               ),
               SizedBox(height: 12),
               Text('Requirements', style: TextStyle(fontWeight: FontWeight.bold)),
@@ -24,7 +24,7 @@ class HelpDialog extends StatelessWidget {
               SizedBox(height: 12),
               Text('Quick start', style: TextStyle(fontWeight: FontWeight.bold)),
               SizedBox(height: 4),
-              Text('1. Paste a YouTube URL or video ID\n'
+              Text('1. Paste a video or audio URL (or a YouTube video ID)\n'
                   '2. Choose Video or Audio and quality\n'
                   '3. Click Download\n'
                   '4. Files go to ~/Downloads/YouTube by default\n'

@@ -10,7 +10,7 @@ function App() {
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans">
       <Header />
-      <main className="max-w-6xl mx-auto py-12">
+      <main className="max-w-6xl mx-auto py-8">
         <Hero />
         <Showcase />
         <Features />

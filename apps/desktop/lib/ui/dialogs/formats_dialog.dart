@@ -114,8 +114,8 @@ class _FormatsDialogState extends State<FormatsDialog> {
             TextField(
               controller: _urlController,
               decoration: const InputDecoration(
-                labelText: 'Video URL or ID',
-                hintText: 'https://www.youtube.com/watch?v=…',
+                labelText: 'Video or audio URL (or YouTube ID)',
+                hintText: 'https://…',
               ),
               onSubmitted: (_) => _load(),
             ),

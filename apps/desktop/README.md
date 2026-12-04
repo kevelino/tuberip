@@ -1,6 +1,8 @@
 # TubeRip Desktop (Flutter)
 
-Linux-first YouTube downloader powered by **yt-dlp** and **ffmpeg**.
+Linux and Windows desktop downloader powered by **yt-dlp** and **ffmpeg**.
+
+TubeRip accepts direct media URLs from many sites supported by yt-dlp, including YouTube, X, and Facebook. Site support can change and some links require cookies or may not be available. Check [yt-dlp's current supported sites](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md); the most reliable check is to try a URL.
 
 ## Download
 

@@ -38,7 +38,7 @@ class EmptyState extends StatelessWidget {
                 ),
                 SizedBox(height: tokens.spacingSm),
                 Text(
-                  'Enter a YouTube URL and click download to get started.',
+                  'Paste a video or audio URL from a supported site to get started.',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: AppColors.gray400,

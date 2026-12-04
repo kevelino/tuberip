@@ -44,7 +44,7 @@ class _UrlInputState extends State<UrlInput> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Paste YouTube Video URL or ID',
+          'Paste a video or audio URL (or YouTube video ID)',
           style: Theme.of(context).textTheme.labelLarge?.copyWith(
                 color: AppColors.gray400,
               ),
@@ -58,7 +58,7 @@ class _UrlInputState extends State<UrlInput> {
                 focusNode: _focus,
                 onSubmitted: (_) => widget.onSubmit?.call(),
                 decoration: InputDecoration(
-                  hintText: 'https://www.youtube.com/watch?v=…',
+                  hintText: 'https://…',
                   suffixIcon: widget.controller.text.isEmpty
                       ? null
                       : IconButton(
