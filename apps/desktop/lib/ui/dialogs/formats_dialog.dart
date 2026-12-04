@@ -35,6 +35,7 @@ class _FormatsDialogState extends State<FormatsDialog> {
   bool _hideImages = true;
   List<FormatRow> _rows = const [];
   String? _error;
+  String? _warning;
 
   @override
   void initState() {
@@ -57,6 +58,7 @@ class _FormatsDialogState extends State<FormatsDialog> {
     setState(() {
       _loading = true;
       _error = null;
+      _warning = null;
       _rows = const [];
     });
 
@@ -83,6 +85,7 @@ class _FormatsDialogState extends State<FormatsDialog> {
       _loading = false;
       _rows = result.rows;
       _error = result.error;
+      _warning = result.warning;
     });
   }
 
@@ -142,6 +145,13 @@ class _FormatsDialogState extends State<FormatsDialog> {
               Text(
                 _error!,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
+            if (_warning != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                _warning!,
+                style: TextStyle(color: Colors.amber.shade700),
               ),
             ],
             const SizedBox(height: 12),

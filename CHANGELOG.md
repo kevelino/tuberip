@@ -5,6 +5,12 @@ All notable changes to TubeRip will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-04
+
+### Fixed
+- Format inspector no longer fails when browser cookies cannot be decrypted (e.g. missing `secretstorage`): it retries without cookies and shows a clear warning
+- Download errors caused by the browser cookie store now explain how to install `secretstorage` or use a `cookies.txt` file
+
 ## [1.1.0] - 2026-12-04
 
 ### Added

@@ -45,6 +45,11 @@ class ProgressParser {
       'yt-dlp\'s challenge solver. Install Node (e.g. sudo dnf install nodejs) '
       'or ensure /usr/bin/node exists.';
 
+  static const cookieHint =
+      'To use browser cookies, install the secretstorage Python module '
+      '(python3 -m pip install secretstorage), or export a cookies.txt file '
+      'and set it in Settings.';
+
   static const unavailableFormatHint =
       'No downloadable media format was found. YouTube is likely serving '
       'SABR-only streams and the JS challenge solver could not run. Update '
@@ -94,6 +99,16 @@ class ProgressParser {
     return lower.contains('sabr-only') || lower.contains('missing a url');
   }
 
+  bool looksLikeCookieError(String text) {
+    final lower = text.toLowerCase();
+    return lower.contains('secretstorage') ||
+        lower.contains('unable to extract cookies') ||
+        (lower.contains('cookie') &&
+            (lower.contains('browser') ||
+                lower.contains('decrypt') ||
+                lower.contains('install')));
+  }
+
   String formatDownloadError({
     required List<String> errorLines,
     required int exitCode,
@@ -105,6 +120,7 @@ class ProgressParser {
       return '$raw\n$outdatedExtractorHint';
     }
     final hints = <String>[];
+    if (looksLikeCookieError(raw)) hints.add(cookieHint);
     if (looksLikeMissingJsRuntime(raw)) hints.add(missingNodeHint);
     if (looksLikeUnavailableFormat(raw) || looksLikeSabrOnly(raw)) {
       hints.add(unavailableFormatHint);
