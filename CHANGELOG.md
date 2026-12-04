@@ -5,6 +5,18 @@ All notable changes to TubeRip will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] - 2026-12-04
+
+### Fixed
+- YouTube downloads failing with `Requested format is not available` when yt-dlp only finds SABR-only streams / storyboards (managed yt-dlp refreshed to 2026.11.23)
+- yt-dlp auto-update failures were swallowed silently; startup and manual checks now show the result
+- YouTube player client selection was not persisted across restarts
+
+### Changed
+- Surface an actionable hint (update yt-dlp / check the JavaScript runtime) when no downloadable format is available, keeping relevant yt-dlp warnings in the error output
+- Add a final `best` fallback to the video format selector when a quality preset is unavailable
+- Align the app version, pubspec version and documentation site version to 1.0.4
+
 ## [1.0.0] - 2026-08-22
 
 ### Added

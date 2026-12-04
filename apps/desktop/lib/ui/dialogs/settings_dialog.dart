@@ -68,6 +68,9 @@ class _SettingsDialogState extends State<SettingsDialog> {
     if (result.version != null) {
       _ytDlpVersion = result.version;
     }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(result.message)),
+    );
   }
 
   String _ytDlpVersionLabel() {

@@ -27,13 +27,43 @@ class ProgressParser {
 
   bool isErrorLine(String line) => line.trimLeft().startsWith('ERROR:');
 
+  /// Keeps yt-dlp warnings that explain why a download failed, while dropping
+  /// unrelated noise (e.g. ffmpeg or filesystem warnings).
+  bool isDiagnosticWarning(String line) {
+    final trimmed = line.trimLeft();
+    if (!trimmed.startsWith('WARNING:')) return false;
+    final lower = trimmed.toLowerCase();
+    return _diagnosticKeywords.any(lower.contains);
+  }
+
   static const outdatedExtractorHint =
       'This may be caused by an outdated yt-dlp version. TubeRip will try to '
       'update it automatically — you can also check manually in Settings.';
 
   static const missingNodeHint =
-      'YouTube downloads require Node.js for yt-dlp\'s challenge solver. '
-      'Install Node (e.g. sudo dnf install nodejs) or ensure /usr/bin/node exists.';
+      'YouTube downloads require a JavaScript runtime (Node.js or Deno) for '
+      'yt-dlp\'s challenge solver. Install Node (e.g. sudo dnf install nodejs) '
+      'or ensure /usr/bin/node exists.';
+
+  static const unavailableFormatHint =
+      'No downloadable media format was found. YouTube is likely serving '
+      'SABR-only streams and the JS challenge solver could not run. Update '
+      'yt-dlp in Settings → Check for updates, and make sure Node.js or Deno '
+      'is installed.';
+
+  static const _diagnosticKeywords = <String>[
+    'challenge',
+    'sabr',
+    'missing a url',
+    'only images',
+    'signature solving',
+    'javascript',
+    'js runtime',
+    'outdated',
+    'update',
+    'extractor',
+    'format',
+  ];
 
   bool looksLikeOutdatedExtractor(String text) {
     final lower = text.toLowerCase();
@@ -51,6 +81,19 @@ class ProgressParser {
             lower.contains('only images are available'));
   }
 
+  /// Whether yt-dlp found no usable media format (only storyboards/images).
+  /// The message is usually reported alone, without any warning context.
+  bool looksLikeUnavailableFormat(String text) {
+    final lower = text.toLowerCase();
+    return lower.contains('requested format is not available') ||
+        lower.contains('only images are available');
+  }
+
+  bool looksLikeSabrOnly(String text) {
+    final lower = text.toLowerCase();
+    return lower.contains('sabr-only') || lower.contains('missing a url');
+  }
+
   String formatDownloadError({
     required List<String> errorLines,
     required int exitCode,
@@ -61,9 +104,12 @@ class ProgressParser {
     if (looksLikeOutdatedExtractor(raw)) {
       return '$raw\n$outdatedExtractorHint';
     }
-    if (looksLikeMissingJsRuntime(raw)) {
-      return '$raw\n$missingNodeHint';
+    final hints = <String>[];
+    if (looksLikeMissingJsRuntime(raw)) hints.add(missingNodeHint);
+    if (looksLikeUnavailableFormat(raw) || looksLikeSabrOnly(raw)) {
+      hints.add(unavailableFormatHint);
     }
-    return raw;
+    if (hints.isEmpty) return raw;
+    return '$raw\n${hints.join('\n')}';
   }
 }

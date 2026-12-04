@@ -15,6 +15,7 @@ class SettingsService {
   static const _kCookiesFile = 'cookies_file';
   static const _kYtDlpPath = 'yt_dlp_path';
   static const _kFfmpegPath = 'ffmpeg_path';
+  static const _kPlayerClient = 'player_client';
   static const _kTheme = 'theme';
   static const _kEmbedThumb = 'embed_thumbnail';
   static const _kEmbedMeta = 'embed_metadata';
@@ -42,6 +43,7 @@ class SettingsService {
       cookiesFile: p.getString(_kCookiesFile) ?? '',
       ytDlpPath: p.getString(_kYtDlpPath) ?? '',
       ffmpegPath: p.getString(_kFfmpegPath) ?? '',
+      playerClient: p.getString(_kPlayerClient) ?? 'web_embedded',
       embedThumbnail: p.getBool(_kEmbedThumb) ?? true,
       embedMetadata: p.getBool(_kEmbedMeta) ?? true,
       outputDir: p.getString(_kOutputDir),
@@ -65,6 +67,7 @@ class SettingsService {
     await p.setString(_kCookiesFile, config.cookiesFile);
     await p.setString(_kYtDlpPath, config.ytDlpPath);
     await p.setString(_kFfmpegPath, config.ffmpegPath);
+    await p.setString(_kPlayerClient, config.playerClient);
     await p.setBool(_kEmbedThumb, config.embedThumbnail);
     await p.setBool(_kEmbedMeta, config.embedMetadata);
   }

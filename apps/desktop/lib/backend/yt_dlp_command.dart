@@ -25,7 +25,9 @@ class YtDlpCommandBuilder {
     }
     return 'bestvideo[height<=$quality][ext=mp4]+'
         'bestaudio[ext=m4a]/'
-        'best[height<=$quality]';
+        'bestvideo[height<=$quality]+bestaudio/'
+        'best[height<=$quality]/'
+        'best';
   }
 
   /// yt-dlp needs a JS runtime for the EJS/n-challenge solver when using remote components.

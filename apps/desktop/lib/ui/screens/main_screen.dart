@@ -70,7 +70,8 @@ class _MainScreenState extends State<MainScreen> {
     if (updater == null) return;
     final result = await updater.checkAndUpdate();
     if (!mounted) return;
-    if (result.kind == YtDlpUpdateKind.updated) {
+    if (result.kind == YtDlpUpdateKind.updated ||
+        result.kind == YtDlpUpdateKind.failed) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(result.message)),
       );
