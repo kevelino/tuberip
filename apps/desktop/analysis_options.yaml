@@ -10,6 +10,11 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  errors:
+    # Flutter 3.50 deprecated package:flutter/material.dart in favor of
+    # package:material_ui/material_ui.dart. TubeRip still targets material.dart;
+    # migrate separately instead of blocking every build on informational hints.
+    deprecated_member_use: ignore
   exclude:
     - build/**
     - android/**
