@@ -33,6 +33,7 @@ void main() {
         DownloadConfig(mode: DownloadMode.video, quality: '480'),
       );
       expect(fmt, contains('height<=480'));
+      expect(fmt, endsWith('/best'));
     });
 
     test('buildFormat for audio', () {
@@ -178,6 +179,46 @@ void main() {
         ),
         isTrue,
       );
+    });
+
+    test('detects diagnostic warnings worth showing', () {
+      expect(
+        parser.isDiagnosticWarning(
+          'WARNING: [youtube] n challenge solving failed',
+        ),
+        isTrue,
+      );
+      expect(
+        parser.isDiagnosticWarning('WARNING: Only images are available'),
+        isTrue,
+      );
+      expect(parser.isDiagnosticWarning('WARNING: permission denied'), isFalse);
+      expect(parser.isDiagnosticWarning('[download] 100%'), isFalse);
+    });
+
+    test('explains a bare "Requested format is not available" error', () {
+      final message = parser.formatDownloadError(
+        errorLines: const [
+          'ERROR: [youtube] ZSFWm97CL-w: Requested format is not available. '
+              'Use --list-formats for a list of available formats',
+        ],
+        exitCode: 1,
+      );
+      expect(message, contains(ProgressParser.unavailableFormatHint));
+      expect(message, contains('Settings'));
+    });
+
+    test('combines hints when warning lines are captured', () {
+      final message = parser.formatDownloadError(
+        errorLines: const [
+          'WARNING: [youtube] n challenge solving failed',
+          'WARNING: Only images are available for download',
+          'ERROR: Requested format is not available',
+        ],
+        exitCode: 1,
+      );
+      expect(message, contains(ProgressParser.missingNodeHint));
+      expect(message, contains(ProgressParser.unavailableFormatHint));
     });
   });
 }

@@ -193,8 +193,9 @@ class DownloadManager extends ChangeNotifier {
           .transform(const Utf8Decoder(allowMalformed: true))
           .transform(const LineSplitter())
           .listen((line) {
-            if (_parser.isErrorLine(line)) {
-              errorLines.add(line);
+            if (_parser.isErrorLine(line) ||
+                _parser.isDiagnosticWarning(line)) {
+              errorLines.add(line.trimLeft());
             }
             final percent = _parser.parsePercent(line);
             if (percent != null) {
@@ -211,8 +212,9 @@ class DownloadManager extends ChangeNotifier {
           .transform(const Utf8Decoder(allowMalformed: true))
           .transform(const LineSplitter())
           .listen((line) {
-            if (_parser.isErrorLine(line) || line.trim().isNotEmpty) {
-              if (_parser.isErrorLine(line)) errorLines.add(line);
+            if (_parser.isErrorLine(line) ||
+                _parser.isDiagnosticWarning(line)) {
+              errorLines.add(line.trimLeft());
             }
           })
           .asFuture<void>();

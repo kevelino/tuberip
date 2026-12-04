@@ -208,7 +208,7 @@ class YtDlpUpdater {
     } catch (e, st) {
       _log('failed: $e', e, st);
       return YtDlpUpdateResult.failed(
-        'Could not update yt-dlp; keeping existing binary',
+        'Could not update yt-dlp ($e); keeping existing binary',
       );
     }
   }
