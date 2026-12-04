@@ -258,6 +258,29 @@ void main() {
       expect(message, contains('Settings'));
     });
 
+    test('detects cookie store failures', () {
+      expect(
+        parser.looksLikeCookieError(
+          "ERROR: secretstorage not available as the 'secretstorage module is "
+          "not installed. Please install by running 'python3 -m pip install "
+          "secretstorage'",
+        ),
+        isTrue,
+      );
+      expect(
+        parser.looksLikeCookieError('ERROR: Requested format is not available'),
+        isFalse,
+      );
+    });
+
+    test('explains a cookie store failure in download errors', () {
+      final message = parser.formatDownloadError(
+        errorLines: const ['ERROR: secretstorage not available'],
+        exitCode: 1,
+      );
+      expect(message, contains(ProgressParser.cookieHint));
+    });
+
     test('combines hints when warning lines are captured', () {
       final message = parser.formatDownloadError(
         errorLines: const [

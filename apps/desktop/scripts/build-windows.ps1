@@ -18,7 +18,7 @@ if ($env:VERSION) {
     if ($pubspec -match '(?m)^version:\s*([^\s+]+)') {
         $Version = $matches[1]
     } else {
-        $Version = "1.1.0"
+        $Version = "1.1.1"
     }
 }
 
